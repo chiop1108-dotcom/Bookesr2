@@ -32,6 +32,7 @@ class BooksController < ApplicationController
     @user = @book_detail.user             # その本を投稿したユーザーを特定
     @books = @user.books                  # そのユーザーの本一覧を取得
     @book = Book.new
+    @book_comment = BookComment.new
   end
 
   def edit

@@ -29,6 +29,7 @@ class UsersController < ApplicationController
     @user = User.find(params[:id])
     @books = @user.books # そのユーザーが投稿した本だけを取得
     @book = Book.new # サイドバーの新規投稿フォーム用の空のデータ
+    @book_comment = BookComment.new
   end
 
   def edit

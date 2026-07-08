@@ -1,16 +1,18 @@
 Rails.application.routes.draw do
-  resources :books
-
-  # ユーザー登録（サインアップ）のためのルーティングを追加
-  resources :users, path_names: { new: 'sign_up' }
- 
-  # ユーザー標準認証機能
-  resource :session
-  resources :passwords, param: :token
-  
-  # homesコントローラー
+   # homesコントローラー
   root to: "homes#top"
   get "home/about", to: "homes#about", as: "about"
+
+  # ユーザー登録（サインアップ）・標準認証機能
+  resources :users, path_names: { new: 'sign_up' }
+  resource :session
+  resources :passwords, param: :token
+
+  # 本（投稿）機能 ＋ コメント機能 ＋ いいね機能
+  resources :books do
+    resources :book_comments, only: [:create, :destroy]
+    resource :favorites, only: [:create, :destroy]
+  end
 
 # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
