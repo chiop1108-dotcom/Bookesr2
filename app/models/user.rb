@@ -12,7 +12,14 @@ class User < ApplicationRecord
   has_many :book_comments, dependent: :destroy
   # いいね機能
   has_many :favorites, dependent: :destroy
-  
+  #フォローする側
+  has_many :active_relationships, class_name: "Relationship", foreign_key: "follower_id", dependent: :destroy
+  #フォローされる側
+  has_many :followings, through: :active_relationships, source: :followed
+  has_many :passive_relationships, class_name: "Relationship", foreign_key: "followed_id", dependent: :destroy
+  #フォロワー一覧取得
+  has_many :followers, through: :passive_relationships, source: :follower
+
 
   # ActiveStorageでimageを持たせる ？
   has_one_attached :profile_image
@@ -23,6 +30,11 @@ class User < ApplicationRecord
     else
       'no_image.jpg' # app/assets/images/no_image.jpg を表示
     end
+  end
+
+  # 自分が相手をフォローしているか判定するメソッド
+  def following?(other_user)
+    self.followings.include?(other_user)
   end
 
 

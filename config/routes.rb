@@ -3,8 +3,15 @@ Rails.application.routes.draw do
   root to: "homes#top"
   get "home/about", to: "homes#about", as: "about"
 
-  # ユーザー登録（サインアップ）・標準認証機能
-  resources :users, path_names: { new: 'sign_up' }
+  # ユーザー登録（サインアップ）・標準認証機能・フォロー機能
+  resources :users, path_names: { new: 'sign_up' } do
+
+    get :followings, on: :member
+    get :followers, on: :member
+    
+    resource :relationships, only: [:create, :destroy]
+  end
+
   resource :session
   resources :passwords, param: :token
 

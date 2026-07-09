@@ -9,7 +9,7 @@
     </tr>
   </thead>
 
-  <tbody>
+ <tbody>
     <% users.each do |user| %>
       <tr>
         <td>
@@ -18,9 +18,36 @@
         <td>
           <%= user.name %>
         </td>
+        
+        <!-- 1. フォロー数（リンク付き）を追加 -->
+        <td>
+          フォロー数: <%= link_to user.followings.count, followings_user_path(user) %>
+        </td>
+        
+        <!-- 2. フォロワー数（リンク付き）を追加 -->
+        <td>
+          フォロワー数: <%= link_to user.followers.count, followers_user_path(user) %>
+        </td>
+
         <td>
           <%= link_to 'Show', user_path(user.id) %>
         </td>
+
+        <td>
+          <%# ログインしている「自分自身」にはボタンを表示しない %>
+          <% if Current.user != user %>
+            
+            <%# すでにフォローしている場合（「フォロー外す」ボタンを表示） %>
+            <% if Current.user.following?(user) %>
+              <%= link_to "フォロー外す", user_relationships_path(user.id), data: { turbo_method: :delete }, class: "btn btn-info btn-sm" %>            
+            <%# まだフォローしていない場合（「フォローする」ボタンを表示） %>
+            <% else %>
+              <%= link_to "フォローする", user_relationships_path(user.id), data: { turbo_method: :post }, class: "btn btn-success btn-sm" %>
+            <% end %>
+
+          <% end %>
+        </td>
+        
       </tr>
     <% end %>
   </tbody>
